@@ -2307,9 +2307,11 @@ with st.sidebar:
     <hr style="border-color:#162038; margin: 10px 0 20px 0;">
     """, unsafe_allow_html=True)
 
+    if "nexus_page_req" in st.session_state:
+        st.session_state["nexus_page"] = st.session_state.pop("nexus_page_req")
     page = st.radio(
         "Navigazione",
-        ["🔍 Analisi Singolo Titolo", "💼 Portfolio Lab", "📉 NEXUS Flow"],
+        ["🔍 Analisi Singolo Titolo", "🧭 Value Screener", "💼 Portfolio Lab", "📉 NEXUS Flow"],
         label_visibility="collapsed", key="nexus_page"
     )
 
@@ -2486,6 +2488,10 @@ if page == "🔍 Analisi Singolo Titolo":
     with col_b:
         search_btn = st.button("🔍 Analizza", use_container_width=True)
 
+    if st.session_state.get("screener_goto"):
+        _tk_go = st.session_state.pop("screener_goto")
+        if not _load_ticker(_tk_go):
+            st.error(f"Dati non disponibili per {_tk_go}.")
     if ticker_input and search_btn:
         _q = ticker_input.strip()
         if looks_like_name(_q):
@@ -5227,6 +5233,10 @@ if page == "🔍 Analisi Singolo Titolo":
     # ════════════════════════════════════════════════
     # TAB 10: GLOSSARIO
     # ════════════════════════════════════════════════
+
+elif page == "🧭 Value Screener":
+    from modules.value_screener import render_value_screener
+    render_value_screener()
 
 elif page == "📉 NEXUS Flow":
     from modules.nexus_flow import render_nexus_flow

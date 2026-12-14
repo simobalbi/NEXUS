@@ -9,6 +9,7 @@ A personal equity-research workstation in Python and Streamlit: valuation, risk 
 | Area | Highlights |
 |---|---|
 | **Single stock** | Factor scores (quality, value, profitability, momentum, low vol) · Monte Carlo DCF with reverse DCF, sensitivity grid and 3D value surface · data-coherence checks (one-off gains, adjusted-vs-GAAP EPS) |
+| **Value screener** | Cascading screen over S&P 500, Russell 2000, FTSE MIB, Euro Stoxx 50, DAX, CAC 40 and Asian names reachable via ADR · presets for Graham (defensive, net-net), Buffett-Munger quality, Lynch PEG, Greenblatt magic formula, Piotroski F-score · moat and fragility proxy scores, industry HHI · funnel view · analysis always on the home-exchange listing, with the Fineco-tradable instrument shown separately |
 | **Forecast & options** | Calibrated price cone (HAR-X volatility + conformal correction) with 3D probability surface · implied-volatility surface fitted with arbitrage-free **SSVI** · risk-neutral density (**Breeden-Litzenberger**) · variance risk premium · first-passage probabilities from block bootstrap · random-walk tests (Lo-MacKinlay variance ratio, DFA Hurst) |
 | **Risk** | Historical / normal / Cornish-Fisher VaR and CVaR, drawdowns, stress tests on real crises |
 | **Portfolio** | Real portfolio from trade history (average cost, FX, splits, XIRR vs TWR) · risk parity with shrunk covariance and CVaR-based cash · efficient frontier with shrunk expected returns |
