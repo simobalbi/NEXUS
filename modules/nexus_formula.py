@@ -219,6 +219,15 @@ def flip_html(front_inner, back_title, back_html, tex=None, key=False, has_back=
             f"<div class='ft'><div class='hint'>↺</div></div></div></div></div></body></html>")
 
 
+def _val_html(value):
+    v = str(value)
+    # il confronto col settore arriva già come <span> generato da NEXUS: va mostrato, non scritto come testo
+    if "<span style=" in v and "settore</span>" in v:
+        num, rest = v.split("<span", 1)
+        return html.escape(num) + "<span" + rest
+    return html.escape(v)
+
+
 def metric_card(label, value, sub="", tip="", key_name=None, key_metric=False, height=150, tex=None):
     import streamlit.components.v1 as components
     if not tip and not key_name:
@@ -229,7 +238,7 @@ def metric_card(label, value, sub="", tip="", key_name=None, key_metric=False, h
             pass
     title, body = _split_title(tip)
     tex = tex or (FORMULE.get(key_name) if key_name else None)
-    front = (f"<div class='lab'>{html.escape(str(label))}</div><div class='val'>{html.escape(str(value))}</div>"
+    front = (f"<div class='lab'>{html.escape(str(label))}</div><div class='val'>{_val_html(value)}</div>"
              + (f"<div class='sub'>{sub}</div>" if sub else ""))
     has = bool(tip) or bool(tex)
     components.html(flip_html(front, title or label, _md_html(body) if body else "", tex, key_metric, has), height=height)
